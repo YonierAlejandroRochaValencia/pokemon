@@ -1,0 +1,25 @@
+<h1 style="text-align:center;">Catálogo Pokémon</h1>
+
+<div style="display:flex; flex-wrap:wrap; justify-content:center;">
+
+  <div *ngFor="let p of pokemonList" 
+       [ngStyle]="{'background': getColor(p.types[0].type.name)}"
+       style="width:200px; margin:10px; padding:15px; border-radius:15px; text-align:center; color:white; box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+
+    <h3 style="text-transform: capitalize;">{{ p.name }}</h3>
+
+    <img [src]="p.sprites.front_default" style="width:100px;">
+
+    <p><strong>Peso:</strong> {{ p.weight }}</p>
+    <p><strong>Altura:</strong> {{ p.height }}</p>
+
+    <p>
+      <strong>Tipo:</strong>
+      <span *ngFor="let t of p.types">
+        {{ t.type.name }}
+      </span>
+    </p>
+
+  </div>
+
+</div>
